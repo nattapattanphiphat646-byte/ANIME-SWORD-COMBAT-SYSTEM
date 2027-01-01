@@ -8,12 +8,13 @@ import { ActionFormData } from "@minecraft/server-ui";
  */
 
 const SWORDS = {
-  "ascs:wooden_katana": { base: 4, label: "Wooden Katana" },
-  "ascs:stone_katana": { base: 5, label: "Stone Katana" },
-  "ascs:iron_katana": { base: 6, label: "Iron Katana" },
-  "ascs:golden_katana": { base: 4, label: "Golden Katana" },
-  "ascs:diamond_katana": { base: 7, label: "Diamond Katana" },
-  "ascs:netherite_katana": { base: 8, label: "Netherite Katana" }
+  // Keep these values aligned with minecraft:damage in each item definition.
+  "ascs:wooden_katana": { base: 2, label: "Wooden Katana" },
+  "ascs:stone_katana": { base: 3, label: "Stone Katana" },
+  "ascs:iron_katana": { base: 3, label: "Iron Katana" },
+  "ascs:golden_katana": { base: 2, label: "Golden Katana" },
+  "ascs:diamond_katana": { base: 4, label: "Diamond Katana" },
+  "ascs:netherite_katana": { base: 4, label: "Netherite Katana" }
 };
 
 const SKILLS = [
