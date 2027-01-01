@@ -14,7 +14,7 @@ Anime-action sword combat prototype for **Minecraft Bedrock Edition**.
 - Skill Menu item opens a mobile-friendly form with four abilities and live cooldown text.
 - FLASH SLASH: dash and 80% base weapon damage, 4.8-second cooldown.
 - RAPID SLASH: ten strikes over 2 seconds, each 6% base damage, 8.4-second cooldown.
-- AERIAL EXECUTION: target rush, lift effect and three 31% strikes, 12-second cooldown.
+- AERIAL EXECUTION: target rush, upward launch impulse plus levitation, temporary slow falling for the player, and three 31% strikes, 12-second cooldown.
 - INFERNO BLADE: dash, 2-second charge and a 142% fire wave, 23-second cooldown.
 - FLAME SOUL: a sword kill refreshes a 10-second buff that adds 3% base weapon damage and a flame particle effect.
 - Basic shaped crafting recipes for all six swords.
@@ -24,7 +24,7 @@ Anime-action sword combat prototype for **Minecraft Bedrock Edition**.
 
 Some requested effects are not fully implemented yet:
 
-- The exact 4-block lift, reliable movement/attack lock during RAPID SLASH, camera shake, screen dimming, bespoke attack animations and material-specific sound/visual sets are not implemented.
+- The exact 4-block lift height still needs in-game tuning. Reliable movement/attack lock during RAPID SLASH, camera shake, screen dimming, bespoke attack animations and material-specific sound/visual sets are not implemented.
 - INFERNO BLADE currently uses high Resistance during its charge rather than guaranteed invulnerability.
 - Skill durability cost of 2 and the broken-but-repairable sword state are not implemented yet.
 - The script uses Bedrock Script API events. Damage, crowd-control, particle and UI behavior must be verified in the target 26.70 build and in multiplayer. The engine may vary in how custom item attack damage and effects behave.
