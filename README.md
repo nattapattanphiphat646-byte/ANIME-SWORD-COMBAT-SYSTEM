@@ -54,6 +54,15 @@ These limitations are documented intentionally so the repository does not presen
 - `resource_pack/manifest.json`: resource pack manifest.
 - `resource_pack/textures/item_texture.json`: item icon atlas mapping.
 
+## Recent engineering updates
+
+- Skill-menu responses now re-check that the player is still valid and still holding an ASCS katana before starting a selected skill.
+- Combo timeout cleanup now checks the exact hit tick captured by the timeout, reducing the chance of clearing a newer combo.
+- AERIAL EXECUTION stops its repeating strike task if either the player or target becomes invalid.
+- GitHub Actions now validates pack JSON and JavaScript syntax, then packages the Behavior Pack and Resource Pack into a downloadable `.mcaddon` artifact.
+
+The automated workflow validates file structure and JavaScript syntax only. It does not replace in-game testing on Bedrock 26.70.
+
 ## Next development targets
 
 1. Validate manifests and item definitions in Bedrock 26.70.
