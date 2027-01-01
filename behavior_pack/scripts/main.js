@@ -88,7 +88,7 @@ function getTargets(player, range, cone = -0.15) {
 
 function damage(player, target, amount) {
   try {
-    target.applyDamage(Math.max(1, amount), {
+    target.applyDamage(Math.max(0.1, amount), {
       cause: EntityDamageCause.magic,
       damagingEntity: player
     });
@@ -119,7 +119,10 @@ function particle(player, id, offset = 1) {
 function useFlash(player, base, bonus) {
   dash(player, 1.8);
   const targets = getTargets(player, 3.8, 0.25);
-  if (targets.length) damage(player, targets[0], base * 0.8 + bonus);
+  if (targets.length) {
+    damage(player, targets[0], base * 0.8 + bonus);
+    try { targets[0].addEffect("slowness", 30, { amplifier: 1, showParticles: false }); } catch {}
+  }
   tell(player, "FLASH SLASH!");
 }
 
@@ -167,6 +170,8 @@ function useAerial(player, base, bonus) {
 
 function useInferno(player, base, bonus) {
   dash(player, 1.25);
+  const openingTargets = getTargets(player, 3.5, 0.2);
+  for (const target of openingTargets) damage(player, target, base + bonus);
   try { player.addEffect("resistance", 40, { amplifier: 4, showParticles: false }); } catch {}
   tell(player, "INFERNO BLADE: charging...");
   const run = system.runInterval(() => {
