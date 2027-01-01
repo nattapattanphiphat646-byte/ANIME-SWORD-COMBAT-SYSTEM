@@ -18,6 +18,7 @@ Anime-action sword combat prototype for **Minecraft Bedrock Edition**.
 - INFERNO BLADE: dash, 2-second charge and a 142% fire wave, 23-second cooldown.
 - FLAME SOUL: a sword kill refreshes a 10-second buff that adds 3% base weapon damage and a flame particle effect.
 - Basic shaped crafting recipes for all six swords.
+- Skill damage scaling values are aligned with the `minecraft:damage` values in all six sword item definitions.
 
 ## Important prototype limitations
 
