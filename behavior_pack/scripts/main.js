@@ -157,7 +157,12 @@ function useAerial(player, base, bonus) {
   }
   dash(player, 1.65);
   stun(target, 32);
-  try { target.addEffect("levitation", 20, { amplifier: 1, showParticles: true }); } catch {}
+  // Combine an upward impulse with levitation to make the launch more visible.
+  try {
+    target.applyImpulse({ x: 0, y: 0.55, z: 0 });
+    target.addEffect("levitation", 20, { amplifier: 1, showParticles: true });
+    player.addEffect("slow_falling", 40, { amplifier: 0, showParticles: false });
+  } catch {}
   let hit = 0;
   const run = system.runInterval(() => {
     if (!target.isValid || hit >= 3) {
