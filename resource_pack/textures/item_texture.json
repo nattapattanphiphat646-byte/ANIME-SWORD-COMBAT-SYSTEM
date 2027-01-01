@@ -1,0 +1,27 @@
+{
+  "resource_pack_name": "ascs_resources",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "ascs_wooden_katana": {
+      "textures": "textures/items/wood_sword"
+    },
+    "ascs_stone_katana": {
+      "textures": "textures/items/stone_sword"
+    },
+    "ascs_iron_katana": {
+      "textures": "textures/items/iron_sword"
+    },
+    "ascs_golden_katana": {
+      "textures": "textures/items/gold_sword"
+    },
+    "ascs_diamond_katana": {
+      "textures": "textures/items/diamond_sword"
+    },
+    "ascs_netherite_katana": {
+      "textures": "textures/items/netherite_sword"
+    },
+    "ascs_skill_menu": {
+      "textures": "textures/items/clock"
+    }
+  }
+}
