@@ -127,12 +127,12 @@ function useFlash(player, base, bonus) {
 }
 
 function useRapid(player, base, bonus) {
-  if (channeling.has(player.id)) return;
+  if (channeling.has(player.id)) return false;
   channeling.add(player.id);
   tell(player, "RAPID SLASH!");
   let hit = 0;
   const run = system.runInterval(() => {
-    if (!player.isValid || hit >= 10) {
+    if (!player.isValid || !getSword(player) || hit >= 10) {
       system.clearRun(run);
       channeling.delete(player.id);
       return;
@@ -144,6 +144,7 @@ function useRapid(player, base, bonus) {
     }
     particle(player, "minecraft:critical_hit_emitter", 0.8);
   }, 4);
+  return true;
 }
 
 function useAerial(player, base, bonus) {
@@ -218,7 +219,7 @@ function showSkillMenu(player) {
     const bonus = flameSoulUntil.get(player.id) > system.currentTick ? sword.base * 0.03 : 0;
     let used = true;
     if (skill.id === "flash") useFlash(player, sword.base, bonus);
-    if (skill.id === "rapid") useRapid(player, sword.base, bonus);
+    if (skill.id === "rapid") used = useRapid(player, sword.base, bonus) !== false;
     if (skill.id === "aerial") used = useAerial(player, sword.base, bonus) !== false;
     if (skill.id === "inferno") useInferno(player, sword.base, bonus);
     if (used) startCooldown(player, skill);
