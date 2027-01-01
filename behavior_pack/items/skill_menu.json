@@ -1,0 +1,21 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ascs:skill_menu",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "ASCS Skill Menu"
+      },
+      "minecraft:icon": {
+        "texture": "ascs_skill_menu"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:allow_off_hand": true
+    }
+  }
+}
