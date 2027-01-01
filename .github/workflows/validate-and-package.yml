@@ -1,0 +1,48 @@
+name: Validate and package ASCS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate JSON files
+        run: |
+          find behavior_pack resource_pack -name '*.json' -print0 | while IFS= read -r -d '' file; do
+            echo "Checking $file"
+            node -e "JSON.parse(require('fs').readFileSync(process.argv[1], 'utf8'))" "$file"
+          done
+
+      - name: Check JavaScript syntax
+        run: node --check behavior_pack/scripts/main.js
+
+      - name: Build Behavior Pack
+        run: |
+          cd behavior_pack
+          zip -qr ../ASCS_Behavior_Pack.mcpack .
+
+      - name: Build Resource Pack
+        run: |
+          cd resource_pack
+          zip -qr ../ASCS_Resource_Pack.mcpack .
+
+      - name: Assemble addon
+        run: |
+          zip -q ASCS_Anime_Sword_Combat_System.mcaddon ASCS_Behavior_Pack.mcpack ASCS_Resource_Pack.mcpack
+
+      - name: Upload addon artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ASCS-Addon
+          path: ASCS_Anime_Sword_Combat_System.mcaddon
+          if-no-files-found: error
+          retention-days: 30
