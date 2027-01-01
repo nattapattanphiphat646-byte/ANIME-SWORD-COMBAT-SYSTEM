@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "ANIME SWORD COMBAT SYSTEM | Resources",
+    "description": "Resources for the Anime Sword Combat System prototype.",
+    "uuid": "c3d7f3b2-9f60-4ba2-ae42-8d9b7f5a2201",
+    "version": [
+      0,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "c3d7f3b2-9f60-4ba2-ae42-8d9b7f5a2202",
+      "version": [
+        0,
+        1,
+        0
+      ]
+    }
+  ]
+}
