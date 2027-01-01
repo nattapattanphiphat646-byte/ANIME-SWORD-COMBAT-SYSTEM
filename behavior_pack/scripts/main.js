@@ -165,7 +165,7 @@ function useAerial(player, base, bonus) {
   } catch {}
   let hit = 0;
   const run = system.runInterval(() => {
-    if (!target.isValid || hit >= 3) {
+    if (!player.isValid || !target.isValid || hit >= 3) {
       system.clearRun(run);
       return;
     }
@@ -216,6 +216,12 @@ function showSkillMenu(player) {
   }
   form.show(player).then(response => {
     if (response.canceled || response.selection === undefined) return;
+    if (!player.isValid) return;
+    const currentSword = getSword(player);
+    if (!currentSword) {
+      tell(player, "Skill cancelled: hold an ASCS katana.");
+      return;
+    }
     const skill = SKILLS[response.selection];
     const ticks = remaining(player, skill.id);
     if (ticks > 0) {
@@ -255,9 +261,12 @@ world.afterEvents.entityHurt.subscribe(event => {
   const bonus = flameSoulUntil.get(attacker.id) > system.currentTick ? sword.base * 0.03 : 0;
   if (bonus > 0) damage(attacker, event.hurtEntity, bonus);
   actionbar(attacker, "§6COMBO " + step + "/4" + (step === 4 ? "  §cFINISH!" : ""));
+  const comboTick = system.currentTick;
   system.runTimeout(() => {
     const current = comboState.get(attacker.id);
-    if (current && current.tick === system.currentTick - 20) comboState.delete(attacker.id);
+    if (current && current.tick === comboTick && system.currentTick - current.tick >= 20) {
+      comboState.delete(attacker.id);
+    }
   }, 20);
 });
 
