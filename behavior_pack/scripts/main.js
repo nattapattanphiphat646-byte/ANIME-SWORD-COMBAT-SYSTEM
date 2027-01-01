@@ -282,3 +282,10 @@ world.afterEvents.playerSpawn.subscribe(event => {
     tell(event.player, "Welcome! Use /give @s ascs:skill_menu, then hold an ASCS katana and use the menu item.");
   }
 });
+
+world.afterEvents.playerLeave.subscribe(event => {
+  comboState.delete(event.playerId);
+  flameSoulUntil.delete(event.playerId);
+  channeling.delete(event.playerId);
+  for (const skill of SKILLS) cooldowns.delete(event.playerId + ":" + skill.id);
+});
